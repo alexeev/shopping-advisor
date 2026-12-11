@@ -723,11 +723,12 @@ was settled differently by the two buyers and stays a question.
 
 #### Say so when the category is not supported
 
-Five categories ship: `dry_pasta`, `tyre_mounting_paste`, `basmati_rice`,
-`school_backpack` and `smartwatch`; [README's supported scope](README.md#supported-scope)
+Six categories ship: `dry_pasta`, `tyre_mounting_paste`, `basmati_rice`,
+`school_backpack`, `smartwatch` and `mobile_split_ac`; [README's supported scope](README.md#supported-scope)
 is the canonical written list, and `study capabilities` says what each has
-earned: `school_backpack` and `smartwatch` are task experiments with one study
-each behind them, and a report that rests on one says so in its limits. For
+earned: `school_backpack`, `smartwatch` and `mobile_split_ac` are task
+experiments with one study each behind them, and a report that rests on one
+says so in its limits. For
 anything else — a vacuum cleaner, a display — the generic layer still works
 (price, pack quantity, a price per metre for what is sold by length,
 contradictions between the vendor's own statements) but nothing in the
@@ -1335,7 +1336,7 @@ recommendation when a decisive requirement resolves to no control at all.
 | A brief's `[[sources]]` are declarations | Use the external ledger and indexed claims for checked applicability | — (by design) |
 | Original full studies/reports and basmati source documents are not all tracked | Use the committed study examples for onboarding; request/rebuild missing evidence only when the task needs it; migrated citations remain unverified | — (historical access limits) |
 | A bundle replays only where the feeds its brief names are available; `data/studies/` is gitignored | Copy the bundle and its feeds together, or build the study over committed cases | — (retention policy) |
-| Two of five categories have no committed replayable study, and basmati has no committed acquired record set | Read `study capabilities`: the gate pins per-record verdicts for mounting paste and school backpack and replays no decision of theirs; a brief over their committed cases is the recorded next step, due before R14's first trial | [R16 review 2](ROADMAP.md#architectural-review-2--2026-09-19) |
+| Three of six categories have no committed replayable study, and basmati has no committed acquired record set | Read `study capabilities`: the gate pins per-record verdicts for mounting paste, school backpack and the mobile split air conditioner and replays no decision of theirs; a brief over their committed cases is the recorded next step, due before R14's first trial | [R16 review 2](ROADMAP.md#architectural-review-2--2026-09-19) |
 | No two-provider acceptance trial, and no run on a second platform | Load the same canonical instructions; keep the work provider-neutral; do not claim proven provider handoff or cross-platform behaviour | [R17](ROADMAP.md#r17--portability-evidence) |
 | The maintenance gate establishes that the repository still does what it says, not that what it says is true of any marketplace | Use it to finish a change; it replaces no part of source review or freshness judgement | — (by design) |
 

@@ -1422,6 +1422,33 @@ marketplace crawl. No new acquisition or snapshot regeneration was needed.
 
 ## R11 — Category synthesis as a default step
 
+**2026-12-11 — Second category written through R15 (mobile split air
+conditioner).** A buyer who is also the maintainer asked for a mobile split
+unit for a 38 m² living room and said in the same message that a new category
+would be needed; that sentence is the engineering authorisation the study's
+ledger records. `mobile_split_ac` was written in a trial worktree, captured,
+and checked inside the kernel boundary against the 32 records of the study's
+two class queries; the 24 records its named-model probes added were run once
+as a check, which failed on two parts sold as "kompatibel mit Midea
+PortaSplit" and bought one more positional rule, so all 56 are development
+records now. Measured on the 56 committed cases: 7 mobile split units (6 on the
+title, 1 on its description as `unverified`) and 49 declined listings, each
+with its reason — 11 fixed split systems, 10 monoblocks, 18 accessories and 10
+coolers, fans, heaters and suitcases. Six vendor statements; price the one
+ranked axis. What the category deliberately does not do is the R11 reading:
+the buyer's decisive requirement is a cooling capacity inside a window, and a
+listing's capacity is a vendor's nominal figure with no second source on the
+page, so the axis is `unverified`, has no direction and resolves as no bound.
+The study that used the category was therefore bounded, and the purchase
+advice came from a hand review against manufacturer documents, not from a
+control. Also measured: the noise row is the outdoor sound power on one
+listing and an indoor sound pressure on another, which is why noise is shown
+and never ranked. Not established: classifier accuracy beyond these 56
+titles; anything about the Midea PortaSplit or the Argo Ulisse, neither of
+which was on the shelf in December; a trusted capacity. The adaptation
+record carries the attempts and seconds; the lifecycle is `experiment`,
+retained.
+
 **2026-09-18 — First category written through R15 (smartwatch).** Recorded in
 full under [R15](#r15--controlled-task-driven-capability-adaptation); what
 belongs here is the R11 reading of it. Created within a recorded study budget:
