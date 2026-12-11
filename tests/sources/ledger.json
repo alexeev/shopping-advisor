@@ -1,0 +1,135 @@
+{
+ "source_ledger_version": 1,
+ "id": "fixture-sources",
+ "marketplace": "www.amazon.de",
+ "listings": [
+  "www.amazon.de:B0SRC00001",
+  "www.amazon.de:B0SRC00002",
+  "www.amazon.de:B0SRC00003",
+  "www.amazon.de:B0SRC00004"
+ ],
+ "kinds": [
+  "manufacturer_datasheet",
+  "certificate",
+  "safety_notice"
+ ],
+ "sources": [
+  {
+   "id": "ds-fx100",
+   "kind": "manufacturer_datasheet",
+   "publisher": "Synthetic fixture publisher",
+   "title": "Synthetic manufacturer_datasheet for FX-100",
+   "url": "https://example.org/ds-fx100",
+   "published": "2026-01-15",
+   "retrieved": "2026-11-24",
+   "locator": "page 1",
+   "model": "FX-100",
+   "snapshot": {
+    "status": "retained",
+    "text": "Datenblatt FX-100. Eingangsspannung: 8 - 30 Volt. Betriebstemperatur: -20 bis +60 °C. Synthetic test data.",
+    "sha256": "9c189b375be0860dfbdbdd4624601ee35e96a7456e708b65632de3294d06483c"
+   },
+   "statements": [
+    {
+     "id": "input",
+     "subject": "input-voltage",
+     "quote": "Eingangsspannung: 8 - 30 Volt"
+    },
+    {
+     "id": "temp",
+     "subject": "temperature-range",
+     "quote": "Betriebstemperatur: -20 bis +60 °C"
+    }
+   ],
+   "limits": [
+    "Synthetic evidence for software testing, not buying advice."
+   ]
+  },
+  {
+   "id": "cert-pb763v2",
+   "kind": "certificate",
+   "publisher": "Synthetic fixture publisher",
+   "title": "Synthetic certificate for PB763 v2",
+   "url": "https://example.org/cert-pb763v2",
+   "published": "2026-01-15",
+   "retrieved": "2026-11-24",
+   "locator": "page 1",
+   "model": "PB763 v2",
+   "snapshot": {
+    "status": "retained",
+    "text": "Synthetic certifier record. Model: PB763 v2. Registered 2026-01-15. Synthetic test data.",
+    "sha256": "a382557cebd4e6119c3321a2878ec0561b6d0e5eeafdec476445908d3641bdce"
+   },
+   "statements": [
+    {
+     "id": "reg",
+     "subject": "certificate-identity",
+     "quote": "Model: PB763 v2"
+    }
+   ],
+   "limits": [
+    "Synthetic evidence for software testing, not buying advice."
+   ]
+  },
+  {
+   "id": "ds-fx300",
+   "kind": "manufacturer_datasheet",
+   "publisher": "Synthetic fixture publisher",
+   "title": "Synthetic manufacturer_datasheet for FX-300",
+   "url": "https://example.org/ds-fx300",
+   "published": "2026-01-15",
+   "retrieved": "2026-11-24",
+   "locator": "page 1",
+   "model": "FX-300",
+   "snapshot": {
+    "status": "retained",
+    "text": "Datenblatt FX-300. Eingangsspannung: 12 - 24 Volt. Synthetic test data.",
+    "sha256": "ef32075e4cd6acddbfe8e7e754b2248612166ac741b007064de16cb967a2b7bf"
+   },
+   "statements": [
+    {
+     "id": "input",
+     "subject": "input-voltage",
+     "quote": "Eingangsspannung: 12 - 24 Volt"
+    }
+   ],
+   "limits": [
+    "Synthetic evidence for software testing, not buying advice."
+   ]
+  }
+ ],
+ "mappings": [
+  {
+   "id": "m-fx100",
+   "source": "ds-fx100",
+   "listing": "www.amazon.de:B0SRC00001",
+   "quote": "FX-100",
+   "field": "/raw_tables/Herstellerreferenz",
+   "basis": ""
+  },
+  {
+   "id": "m-pb763",
+   "source": "cert-pb763v2",
+   "listing": "www.amazon.de:B0SRC00002",
+   "quote": "PB763",
+   "field": "/raw_tables/Modellnummer",
+   "basis": ""
+  },
+  {
+   "id": "m-nomodel",
+   "source": "ds-fx300",
+   "listing": "www.amazon.de:B0SRC00003",
+   "quote": "FX-300",
+   "field": "",
+   "basis": "The seller's reply names FX-300; the listing names no model."
+  }
+ ],
+ "lookups": [
+  {
+   "listing": "www.amazon.de:B0SRC00001",
+   "kind": "safety_notice",
+   "where": "Synthetic recall database, search for FX-100",
+   "retrieved": "2026-11-24"
+  }
+ ]
+}
