@@ -1449,6 +1449,21 @@ which was on the shelf in December; a trusted capacity. The adaptation
 record carries the attempts and seconds; the lifecycle is `experiment`,
 retained.
 
+*The same day, method version 2, as maintenance outside the procedure.* The
+buyer asked whether the seven units were the whole market, and the study's
+third collection (51 records, 33 new) was the first data the classifier had
+not been written against. It was wrong on one of the 33: a camper unit, the
+MEDION P502, titled "Smarte Split Klimaanlage (für Wohnwagen Wohnmobil …
+Mobilheim", was declined as a fixed system with `trusted` — the title has no
+mobility word and the text never puts "mobil" beside "Split". The maintainer
+asked for the fix in the conversation, so it went through the maintenance
+gate, not through a second adaptation: Amazon's attribute row "Formfaktor:
+Tragbar" now accepts a split-titled listing as `unverified`. Measured over
+the 89 records of the three collections: one verdict changed, that one; none
+of the 21 fixed split systems carries the value. The record joined the case
+set (57). The other 32 new records did not, and the 33 are no validation
+either: the one error among them was repaired by a rule written for it.
+
 **2026-09-18 — First category written through R15 (smartwatch).** Recorded in
 full under [R15](#r15--controlled-task-driven-capability-adaptation); what
 belongs here is the R11 reading of it. Created within a recorded study budget:

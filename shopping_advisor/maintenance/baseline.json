@@ -13,7 +13,7 @@
     },
     "mobile_split_ac": {
       "decision": "retained",
-      "method_version": 1,
+      "method_version": 2,
       "state": "experiment"
     },
     "school_backpack": {

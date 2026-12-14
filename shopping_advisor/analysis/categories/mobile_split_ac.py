@@ -20,8 +20,8 @@ most of what the module does is decline:
    title decides, positionally as in the categories before this one: an
    accessory or non-AC noun heading the title names the listing; "split" and
    a mobility word together name the class; "split" alone is a fixed system
-   unless the vendor's own text calls the unit mobile, which is read as
-   unverified.
+   unless the vendor's own text calls the unit mobile or Amazon's attribute
+   row files it as portable, either of which is read as unverified.
 2. **What the vendor states.** An inverter compressor, use without
    installation, a line that can be led through a window or door gap, a line
    that separates at quick couplings, a heating function and the refrigerant
@@ -124,6 +124,19 @@ FITS_RE = re.compile(r'kompatibel\s+mit|passend\s+f[üu]r|passend\s+zu|geeignet\
 
 BODY_FIELDS = ('content.feature_bullets', 'content.description', 'raw_tables')
 
+# Amazon's own attribute row for the form factor, for a title that says only
+# "Split" and a text that never puts "mobil" beside "Split": a camper unit
+# titled "Smarte Split Klimaanlage (für Wohnwagen Wohnmobil ... Mobilheim)" --
+# where "Wohnmobil" and "Mobilheim" are no mobility word -- carried
+# "Formfaktor: Tragbar" and was declined as a fixed system. Of the 21 fixed
+# split systems collected for the study, none carries that value: they say
+# "Split", "Mini-Split" or "Split Unit". The row is still Amazon's field and
+# not the vendor's sentence, and it stands on a condensate pump and a wall
+# monoblock too, which the rules above decline first; so it is read last and
+# as unverified.
+FORM_ROW_RE = re.compile(r'^formfaktor:\s*tragbar\b', re.I)
+FORM_FIELDS = ('raw_tables',)
+
 
 def classify(record):
     """Is this a mobile split air conditioner? Decided on the title, with a body fallback."""
@@ -179,6 +192,12 @@ def classify(record):
         return Value(KEY, UNVERIFIED, evidence=evidence + body,
                      notes=['the title says "split" and no mobile design; the vendor\'s '
                             'own text calls the unit mobile, which is read as unverified'])
+    row = search(record, FORM_ROW_RE, limit=1, fields=FORM_FIELDS)
+    if row:
+        return Value(KEY, UNVERIFIED, evidence=evidence + row,
+                     notes=['the title says "split" and no mobile design; Amazon\'s '
+                            'attribute row files the unit as portable, which is read as '
+                            'unverified'])
     return Value('other', TRUSTED, evidence=evidence,
                  notes=['a split system whose title and text name no mobile design: read '
                         'as a system for fixed installation'])
@@ -435,7 +454,8 @@ LIFECYCLE = cat.Lifecycle(
                 'title names an air conditioner, a split construction and a '
                 'mobile design ("mobil", "tragbar", "lokales Raumklimagerät", '
                 'PortaSplit). A title that says only "split" is accepted from a '
-                'body text that calls the unit mobile, as unverified.',
+                'body text that calls the unit mobile, or from Amazon\'s attribute '
+                'row "Formfaktor: Tragbar", as unverified.',
         declines=(
             cat.Decline('window seals, covers, cleaners, condensate pumps and '
                         'mounting sets returned for air-conditioner queries',
@@ -477,7 +497,7 @@ LIFECYCLE = cat.Lifecycle(
     # record is the R15 adaptation review of the day it was written.
     reviewed='2026-12-11',
     review='r15--controlled-task-driven-capability-adaptation',
-    method_version=1,
+    method_version=2,
 )
 
 

@@ -20,7 +20,7 @@ pasta_v1.jsonl.gz           25 records · dry pasta
 mounting_paste_v1.jsonl.gz  34 records · tyre mounting paste
 school_backpack_v1.jsonl.gz 43 records · school backpack
 smartwatch_v1.jsonl.gz      55 records · smartwatch
-mobile_split_ac_v1.jsonl.gz 56 records · mobile split air conditioner
+mobile_split_ac_v1.jsonl.gz 57 records · mobile split air conditioner
 ```
 
 ## `pasta_v1.jsonl.gz`
@@ -131,10 +131,19 @@ appear on fixed systems and on monoblocks, so the classifier is positional on
 the title and asks for both words there; one listing that says "mobil" only in
 its description is accepted as `unverified`.
 
+One record was added the same day with method version 2. The study's third
+collection (a coverage check the buyer asked for) returned a camper unit whose
+title says "Split" and no mobility word, and the classifier declined it as a
+fixed system. Amazon's attribute row "Formfaktor: Tragbar" now accepts such a
+listing as `unverified`. Of the 21 fixed split systems in the three
+collections none carries that value. The other 32 new records of the third
+collection are not in this file.
+
 | Group | ASINs | Why |
 |---|---|---|
 | Mobile split units | `B07YZ5ZMSP` `B0GZ4WM9BW` `B0GSFNHGCN` `B0HTT2HTH6` `B0H8LSF4VW` `B0CFX77HNS` | REMKO RKL 495 DC ("lokales Raumklimagerät - Split-Ausführung"), TROTEC PAC-S 3510 SH, a 12 000 BTU unit with a fixed hose, and three camper units between 1.0 and 2.1 kW. Split and a mobility word in the title. |
 | Mobile only in the body | `B0HQ6VCWFF` | "Unicraft Split-Klimaanlage PAC S 3500 H" in the title, "Mobiles Split-Klimagerät" in the description: accepted as `unverified`, with the description as its evidence. |
+| Mobile only in Amazon's row | `B0D4VGJ566` | "MEDION P502 Smarte Split Klimaanlage (für Wohnwagen Wohnmobil … Mobilheim" in the title, where "Wohnmobil" and "Mobilheim" are no mobility word; the bullets say "Camping-Klimaanlage mit Innen- & Außengerät". The row "Formfaktor: Tragbar" is the evidence: accepted as `unverified`. Declined as a fixed system under method version 1. |
 | Fixed split systems | `B09VPZSY9C` `B08YGYLZDG` `B0H7VHKW9P` `B0H2HK4P6S` `B0FMK1ZL8C` `B0H2BDXCZC` `B0D2LG6HG7` `B0GN3G8MZ1` `B0GN3D847L` `B0GN3CZH12` `B0863X91GZ` | Quick-connect and wall-mounted systems. Several say "ohne Kältetechniker": that is a claim about installation, and it does not make a wall unit mobile. |
 | Monoblocks | `B093FCJ4R4` `B0D17TXVY3` `B096TDRP4G` `B0C6Q7WM2X` `B08P3PVGQ5` `B0BPZHKY25` `B0H25Z6TZ3` `B0H25PJ2JM` `B0F2GKBP25` `B07QC2X2TM` | Mobile units with an exhaust hose and two wall monoblocks without an outdoor unit: the class the buyer excluded, returned for every query. |
 | Coolers, fans, heaters, luggage | `B0D3FVM7DK` `B0FD2FR4TT` `B0GSV3V2SK` `B0F1YDZRGR` `B0CCYMBNQD` `B0FW5M1D4H` `B0DQY23GFB` `B004G6K2ZM` `B0G8WNPZ62` `B0BMMBJHDH` | An evaporative cooler is not an air conditioner whatever its title says after the noun; two suitcases came back sponsored for a model query. |

@@ -17,6 +17,12 @@ a check, and the check failed on two of them: a window feed-through and a
 drip tray "kompatibel mit Midea PortaSplit" were accepted on the model name.
 One positional rule was added for them, so those 24 are development records
 now too: nothing here is an independent validation of the classifier.
+
+Method version 2 added one record and one rule the same day. The study's
+third collection returned a camper unit, the MEDION P502, whose title says
+"Split" and no mobility word; the classifier declined it as a fixed system.
+Amazon's attribute row "Formfaktor: Tragbar" now accepts such a listing as
+unverified. The other 32 new records of that collection are not in the set.
 """
 
 import gzip
@@ -105,6 +111,31 @@ class Classification(unittest.TestCase):
             content=content(description='Unicraft Mobiles Split-Klimagerät PAC S 3500 H')))
         self.assertEqual((value.value, value.status), (KEY, UNVERIFIED))
         self.assertTrue(any(e.field.startswith('content.') for e in value.evidence))
+
+    def test_a_split_title_with_a_portable_form_factor_row_is_accepted_as_unverified(self):
+        # The camper unit a later collection of the same study returned: no
+        # mobility word in the title ("Wohnmobil" and "Mobilheim" are none),
+        # none beside "Split" in the text, and Amazon's row says portable.
+        title = ('MEDION P502 Smarte Split Klimaanlage (für Wohnwagen Wohnmobil Camping Boot '
+                 'Bus Camper Caravan Mobilheim, inkl. Montagekit, 5000 BTU)')
+        value = classify(record(title=title, raw_tables={'Montageart': 'Split',
+                                                         'Formfaktor': 'Tragbar'}))
+        self.assertEqual((value.value, value.status), (KEY, UNVERIFIED))
+        self.assertIn('attribute row', value.notes[0])
+        self.assertTrue(any(e.field == 'raw_tables.Formfaktor' for e in value.evidence))
+
+    def test_the_form_factor_row_decides_nothing_else(self):
+        # The fixed systems' own values, and a row that only mentions the word.
+        for row in ({'Formfaktor': 'Mini-Split'}, {'Formfaktor': 'Split'},
+                    {'Formfaktor': 'Split Unit'}, {'Besonderes Merkmal': 'Tragbar'},
+                    {'Formfaktor': 'Nicht tragbar'}):
+            self.assertOther('Marke Split Klimaanlage 12000 BTU Quick Connect',
+                             'fixed installation', raw_tables=row)
+        # A monoblock and an accessory carry the row too and stay what they are.
+        self.assertOther('Marke Klimagerät Heizen & Kühlen ohne Außeneinheit Split-Alternative',
+                         'monoblock', raw_tables={'Formfaktor': 'Tragbar'})
+        self.assertOther('Kondensatpumpe für Split-Klimaanlagen', 'accessory',
+                         raw_tables={'Formfaktor': 'Tragbar'})
 
     def test_a_cooler_a_fan_or_a_heater_heading_the_title_is_not_an_air_conditioner(self):
         self.assertOther('Midea MCF23XRB Sensicool Luftkuehler, 7L Tank, Touch-Display, Blau',
@@ -329,6 +360,11 @@ class RealCases(unittest.TestCase):
     MOBILE_SPLITS = ('B0HTT2HTH6', 'B0H8LSF4VW', 'B07YZ5ZMSP', 'B0CFX77HNS', 'B0GZ4WM9BW',
                      'B0GSFNHGCN')
     UNVERIFIED_MOBILE_SPLITS = ('B0HQ6VCWFF',)
+    # Added with method version 2, from the third collection of the same study:
+    # the camper unit the classifier had declined as a fixed system, accepted
+    # from Amazon's form-factor row. Taken into the set after the rule was
+    # written for it, so it is a development record like the rest.
+    UNVERIFIED_FROM_THE_ROW = ('B0D4VGJ566',)
     ACCESSORIES = ('B09KY8MWSP', 'B074T19RVP', 'B0FMH5BQSW', 'B0BYJL8QV7', 'B087D6GJBC')
     NOT_AIR_CONDITIONERS = ('B0D3FVM7DK', 'B0FD2FR4TT', 'B0GSV3V2SK', 'B0F1YDZRGR')
     MONOBLOCKS = ('B093FCJ4R4', 'B0D17TXVY3', 'B096TDRP4G', 'B0C6Q7WM2X', 'B08P3PVGQ5',
@@ -356,7 +392,9 @@ class RealCases(unittest.TestCase):
                    + NOT_AIR_CONDITIONERS + MONOBLOCKS + FIXED_SPLITS)
 
     def test_the_case_set_is_complete(self):
-        self.assertEqual(set(self.DEVELOPMENT) | set(self.CHECK), set(self.records))
+        self.assertEqual(set(self.DEVELOPMENT) | set(self.CHECK) | set(self.UNVERIFIED_FROM_THE_ROW),
+                         set(self.records))
+        self.assertEqual(len(self.records), 57)
         self.assertEqual(len(self.DEVELOPMENT), 32)
         self.assertEqual(len(set(self.DEVELOPMENT)), 32)
         self.assertFalse(set(self.DEVELOPMENT) & set(self.CHECK))
@@ -370,6 +408,11 @@ class RealCases(unittest.TestCase):
             with self.subTest(asin=asin, expect='mobile split, from the body'):
                 self.assertEqual((self.cards[asin]['category'].value, self.cards[asin]['category'].status),
                                  (KEY, UNVERIFIED))
+        for asin in self.UNVERIFIED_FROM_THE_ROW:
+            with self.subTest(asin=asin, expect='mobile split, from the form-factor row'):
+                value = self.cards[asin]['category']
+                self.assertEqual((value.value, value.status), (KEY, UNVERIFIED))
+                self.assertTrue(any(e.field == 'raw_tables.Formfaktor' for e in value.evidence))
         for group in (self.ACCESSORIES, self.NOT_AIR_CONDITIONERS, self.MONOBLOCKS, self.FIXED_SPLITS):
             for asin in group:
                 with self.subTest(asin=asin, expect='other'):
