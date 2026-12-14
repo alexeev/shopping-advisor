@@ -80,3 +80,8 @@ reports/*
 !tests/runs/*/manifest.json
 !tests/runs/*/discovery.jsonl
 !tests/runs/*/pages.jsonl
+
+# Synthetic declared-source-ledger fixture (tests/sources/README.md): the
+# ledger and the four invented listings test_sources.py reads.
+!tests/sources/*.json
+!tests/sources/*.jsonl

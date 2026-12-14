@@ -24,10 +24,17 @@ than as reviewed maintenance: its patch, checks, review and adoption are an
 adaptation record the study that needed it binds. It ranks on price alone,
 because the runtimes vendors state are on no shared scale, and it declines
 straps, bands, trackers and dive computers by their titles.
+
+The sixth, mobile split air conditioners, is the second through R15. Its shelf
+is mostly something else -- monoblocks, fixed split systems, coolers and
+accessories answer the class query -- so it is chiefly a classifier, and it
+shows the stated cooling capacity and noise figure without ranking on either:
+nothing on a product page confirms the first or says what the second measures.
 """
 
-from . import basmati_rice, dry_pasta, mounting_paste, school_backpack, smartwatch  # noqa: F401  (registration side effect)
+from . import (basmati_rice, dry_pasta, mobile_split_ac, mounting_paste,  # noqa: F401  (registration side effect)
+               school_backpack, smartwatch)
 from ..category import get, known, REGISTRY
 
 __all__ = ['REGISTRY', 'basmati_rice', 'dry_pasta', 'get', 'known',
-           'mounting_paste', 'school_backpack', 'smartwatch']
+           'mobile_split_ac', 'mounting_paste', 'school_backpack', 'smartwatch']

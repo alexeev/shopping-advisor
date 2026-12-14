@@ -723,11 +723,12 @@ was settled differently by the two buyers and stays a question.
 
 #### Say so when the category is not supported
 
-Five categories ship: `dry_pasta`, `tyre_mounting_paste`, `basmati_rice`,
-`school_backpack` and `smartwatch`; [README's supported scope](README.md#supported-scope)
+Six categories ship: `dry_pasta`, `tyre_mounting_paste`, `basmati_rice`,
+`school_backpack`, `smartwatch` and `mobile_split_ac`; [README's supported scope](README.md#supported-scope)
 is the canonical written list, and `study capabilities` says what each has
-earned: `school_backpack` and `smartwatch` are task experiments with one study
-each behind them, and a report that rests on one says so in its limits. For
+earned: `school_backpack`, `smartwatch` and `mobile_split_ac` are task
+experiments with one study each behind them, and a report that rests on one
+says so in its limits. For
 anything else — a vacuum cleaner, a display — the generic layer still works
 (price, pack quantity, a price per metre for what is sold by length,
 contradictions between the vendor's own statements) but nothing in the
@@ -814,9 +815,23 @@ of the [report template](#the-bounded-review-report-template).
    publisher, access date, the exact location and the **model string each
    names**. A certificate that names a revision (`PB763 v2`) does not cover a
    listing that names none; a recall that names other serial ranges is brand
-   history, not a model signal (row 7). Until the evidence ledger has
-   certificate and safety-notice source kinds (bucket F), the listing ↔ source
-   mapping is the operator's declared assertion, in a table, labelled as such.
+   history, not a model signal (row 7). Record manufacturer datasheets,
+   certificates and safety notices in a
+   [declared source ledger](CONTRACT.md#17-declared-source-ledger-v1-bucket-f-2026-11-24)
+   under `data/sources/` and check it against the feeds; the listing ↔ source
+   mapping stays the operator's declared assertion, and the report's table is
+   the command's output, labelled as such:
+
+   ```text
+   uv run --offline --locked python -m shopping_advisor.study sources-check tests/sources/ledger.json tests/sources/records.jsonl
+   ```
+
+   Expect `2 checked, 1 declared, 1 nothing_found, 8 not_looked_up`. Retain the
+   text you quote from (`snapshot.status: retained`) — a quote from an
+   unretained source is reported as unchecked. A kind in scope that nobody
+   searched reads `not_looked_up` for every listing, which is the point.
+   Independent tests and press have no kind here; they stay in the table of
+   template item 11.
 7. **Write the report against the template, then the handoff.** A bounded
    review has no bundle, so `verify` and `resume` have nothing to read. The
    **correction-notes file** beside the report (`reports/<slug>-correction-notes.md`)
@@ -1321,7 +1336,7 @@ recommendation when a decisive requirement resolves to no control at all.
 | A brief's `[[sources]]` are declarations | Use the external ledger and indexed claims for checked applicability | — (by design) |
 | Original full studies/reports and basmati source documents are not all tracked | Use the committed study examples for onboarding; request/rebuild missing evidence only when the task needs it; migrated citations remain unverified | — (historical access limits) |
 | A bundle replays only where the feeds its brief names are available; `data/studies/` is gitignored | Copy the bundle and its feeds together, or build the study over committed cases | — (retention policy) |
-| Two of five categories have no committed replayable study, and basmati has no committed acquired record set | Read `study capabilities`: the gate pins per-record verdicts for mounting paste and school backpack and replays no decision of theirs; a brief over their committed cases is the recorded next step, due before R14's first trial | [R16 review 2](ROADMAP.md#architectural-review-2--2026-09-19) |
+| Three of six categories have no committed replayable study, and basmati has no committed acquired record set | Read `study capabilities`: the gate pins per-record verdicts for mounting paste, school backpack and the mobile split air conditioner and replays no decision of theirs; a brief over their committed cases is the recorded next step, due before R14's first trial | [R16 review 2](ROADMAP.md#architectural-review-2--2026-09-19) |
 | No two-provider acceptance trial, and no run on a second platform | Load the same canonical instructions; keep the work provider-neutral; do not claim proven provider handoff or cross-platform behaviour | [R17](ROADMAP.md#r17--portability-evidence) |
 | The maintenance gate establishes that the repository still does what it says, not that what it says is true of any marketplace | Use it to finish a change; it replaces no part of source review or freshness judgement | — (by design) |
 

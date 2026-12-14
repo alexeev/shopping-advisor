@@ -3,8 +3,8 @@
 Product records taken verbatim from real validation crawls, one JSON object
 per line, as written by the `amazon_product` spider. Each file is the evidence
 one category's rules were built against, and `../test_analysis.py`,
-`../test_mounting_paste.py` and `../test_school_backpack.py` assert the verdict
-on every record in it.
+`../test_mounting_paste.py`, `../test_school_backpack.py`, `../test_smartwatch.py`
+and `../test_mobile_split_ac.py` assert the verdict on every record in it.
 
 They are here because `data/` is gitignored, so the evidence every validation
 rule was written against would otherwise live on one machine.
@@ -20,6 +20,7 @@ pasta_v1.jsonl.gz           25 records · dry pasta
 mounting_paste_v1.jsonl.gz  34 records · tyre mounting paste
 school_backpack_v1.jsonl.gz 43 records · school backpack
 smartwatch_v1.jsonl.gz      55 records · smartwatch
+mobile_split_ac_v1.jsonl.gz 57 records · mobile split air conditioner
 ```
 
 ## `pasta_v1.jsonl.gz`
@@ -107,6 +108,52 @@ the node or the body text only when the title names nothing.
 | No price | `B0DC6ZD321` `B0CPF5C7XH` `B0B45XTKRN` | Listed without a buyable offer at crawl time; excluded from a price ranking with the reason. |
 | Runtimes on incompatible scales | `B0CZ6S2SX7` `B0DSG9VCRH` `B0CPF5C7XH` `B0HCN4V5KD` `B0FQFJQK5K` | "bis zu 40 Stunden GPS-Tracking", "bis zu 28 Tage Akkulaufzeit", "bis zu 10 Tage im Smartwatch-Modus und bis zu 30 Stunden im Tauchmodus", "Standby-Zeit von bis zu 25 Tagen", "bis zu 42 Stunden bei normaler Nutzung". Shown with the mode the vendor named; ranked on by nobody, because the independent review of the trial's plan failed exactly that ranking twice. |
 | Depth in metres and pressure in ATM | `B0CZ6S2SX7` `B0CPF5C7XH` `B0DYF82545` `B0GT96NZX8` `B0FL1YW13Z` | "wasserdicht bis 100 m", "200-Meter-Tauch-bewertetes Gehäuse", "5ATM Wasserdichtigkeit (50 Meter)", "20 ATM". Metres and ATM are two axes, never converted into each other. |
+
+## `mobile_split_ac_v1.jsonl.gz`
+
+The sixth category, and the second written through R15's procedure, on
+2026-12-11, inside a buyer's study of a mobile split air conditioner for a
+living room with a balcony. The 56 unique records are the two collections of
+that study merged on ASIN, first occurrence kept: two class queries ("mobile
+split klimaanlage", "mobiles split klimagerät", 32 records) and three
+named-model probes whose candidates came from an unverified lead and from a
+manufacturer's product page (24 further records; the ledger of the study
+records that as selection bias). The classifier was written against the 32.
+The 24 were then run once as a check, and it failed on two: a window
+feed-through and a drip tray "kompatibel mit Midea PortaSplit" were accepted
+as units on the model name alone. One positional rule was added (a
+compatibility phrase before the first air-conditioner noun makes the item a
+part), which turns the 24 into development records: no record here is an
+independent validation. The collection ran in December, out of season: the two units the
+probes asked for by name (Midea PortaSplit, Argo Ulisse 13 DCI) were not on
+the shelf, and their searches returned accessories. "Split" and "mobil" both
+appear on fixed systems and on monoblocks, so the classifier is positional on
+the title and asks for both words there; one listing that says "mobil" only in
+its description is accepted as `unverified`.
+
+One record was added the same day with method version 2. The study's third
+collection (a coverage check the buyer asked for) returned a camper unit whose
+title says "Split" and no mobility word, and the classifier declined it as a
+fixed system. Amazon's attribute row "Formfaktor: Tragbar" now accepts such a
+listing as `unverified`. Of the 21 fixed split systems in the three
+collections none carries that value. The other 32 new records of the third
+collection are not in this file.
+
+| Group | ASINs | Why |
+|---|---|---|
+| Mobile split units | `B07YZ5ZMSP` `B0GZ4WM9BW` `B0GSFNHGCN` `B0HTT2HTH6` `B0H8LSF4VW` `B0CFX77HNS` | REMKO RKL 495 DC ("lokales Raumklimagerät - Split-Ausführung"), TROTEC PAC-S 3510 SH, a 12 000 BTU unit with a fixed hose, and three camper units between 1.0 and 2.1 kW. Split and a mobility word in the title. |
+| Mobile only in the body | `B0HQ6VCWFF` | "Unicraft Split-Klimaanlage PAC S 3500 H" in the title, "Mobiles Split-Klimagerät" in the description: accepted as `unverified`, with the description as its evidence. |
+| Mobile only in Amazon's row | `B0D4VGJ566` | "MEDION P502 Smarte Split Klimaanlage (für Wohnwagen Wohnmobil … Mobilheim" in the title, where "Wohnmobil" and "Mobilheim" are no mobility word; the bullets say "Camping-Klimaanlage mit Innen- & Außengerät". The row "Formfaktor: Tragbar" is the evidence: accepted as `unverified`. Declined as a fixed system under method version 1. |
+| Fixed split systems | `B09VPZSY9C` `B08YGYLZDG` `B0H7VHKW9P` `B0H2HK4P6S` `B0FMK1ZL8C` `B0H2BDXCZC` `B0D2LG6HG7` `B0GN3G8MZ1` `B0GN3D847L` `B0GN3CZH12` `B0863X91GZ` | Quick-connect and wall-mounted systems. Several say "ohne Kältetechniker": that is a claim about installation, and it does not make a wall unit mobile. |
+| Monoblocks | `B093FCJ4R4` `B0D17TXVY3` `B096TDRP4G` `B0C6Q7WM2X` `B08P3PVGQ5` `B0BPZHKY25` `B0H25Z6TZ3` `B0H25PJ2JM` `B0F2GKBP25` `B07QC2X2TM` | Mobile units with an exhaust hose and two wall monoblocks without an outdoor unit: the class the buyer excluded, returned for every query. |
+| Coolers, fans, heaters, luggage | `B0D3FVM7DK` `B0FD2FR4TT` `B0GSV3V2SK` `B0F1YDZRGR` `B0CCYMBNQD` `B0FW5M1D4H` `B0DQY23GFB` `B004G6K2ZM` `B0G8WNPZ62` `B0BMMBJHDH` | An evaporative cooler is not an air conditioner whatever its title says after the noun; two suitcases came back sponsored for a model query. |
+| Accessories | `B09KY8MWSP` `B074T19RVP` `B0FMH5BQSW` `B0BYJL8QV7` `B087D6GJBC` `B0DBW6R17N` `B0HQ7CTPMG` `B0H94GYHP9` `B0HN83QGH3` `B0HR1PMK79` `B0HFT1QLX4` `B0HFRQGWRJ` `B0HFRQY7RF` `B0HFD5JSC4` `B0HFCNXGYG` `B0HFCWF6VQ` `B0HFCYSJR5` `B019H9FT28` | Window seals, a condensate pump, brackets, drip trays and hose covers "für" or "passend für" a unit. Thirteen of them name the PortaSplit or the Ulisse they fit: a model name in a title is not the model. |
+| Parts the accessory list does not name | `B0HQ7CTPMG` `B0HN83QGH3` | "Fensterdurchführung kompatibel mit Midea PortaSplit" and "Kondenswasser-Auffangschale kompatibel mit Midea PortaSplit Klimaanlage": the two the check found. Declined on the phrase standing before the unit's name. |
+| A capacity the page states twice | `B0CFX77HNS` | "4200 BTU" in the title, "3500 Britische Wärmeeinheiten" in the attribute row. Shown as the first statement with a note that the page contradicts itself; neither is chosen. |
+| No capacity stated | `B0GZ4WM9BW` | The Trotec listing's rows read "Kapazität: 3,5 Tonnen" and "Wattzahl: 3500 Watt"; no row or sentence states a cooling capacity with a unit. `unknown`, not 3.5 kW. |
+| Placeholder rows | `B0BYJL8QV7` `B0HTT2HTH6` | "Kühlleistung: 50 Kilowatt" on a condensate pump and "Geräuschpegel: 1 Dezibel" on a camper unit: outside any air conditioner's range and read as no statement. |
+| One noise row, two quantities | `B07YZ5ZMSP` `B0GZ4WM9BW` | REMKO's row says 62 dB, which is the sound power of its outdoor part in the EU product fiche; the Trotec bullet says "Schalldruckpegel 51 dB(A)" for the indoor part while its row says 59. The axis shows what the vendor filed and ranks nothing. |
+| "Kein Wechselrichter" | `B0GSFNHGCN` `B0HQ6VCWFF` `B0CFX77HNS` | Amazon's row "Typ des Wechselrichters: Kein Wechselrichter" contains the word and states its absence: `not_claimed`. |
 
 ## Privacy
 

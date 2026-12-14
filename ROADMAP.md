@@ -424,6 +424,9 @@ three), with 39 positive cases, 16 declined listings each with its reason, and
 every unstated criterion `not_claimed`. A day earlier the school backpack was
 written mid-study as reviewed maintenance, with no gate to pass through. Both
 records: [HISTORY.md](HISTORY.md#r11--category-synthesis-as-a-default-step).
+A second category went through the same procedure on 2026-12-11,
+`mobile_split_ac`, inside a buyer's study and on the buyer's own instruction;
+it is recorded there too and changes none of the conditions below.
 
 **Established:** the first, second, third and fifth conditions below — created
 within budget through R15 with cases and guards; the report says the method is
@@ -488,7 +491,10 @@ crawling is an option, never the default); manifest counts for seeds
 requested/fetched and discovered fetched/unfetched (bucket B, shipped
 2026-09-19 with R1); and two
 evidence-ledger source kinds, certificate and safety notice, with a **declared**
-model mapping the tool checks for consistency and never infers (bucket F). A
+model mapping the tool checks for consistency and never infers (bucket F,
+shipped 2026-11-24 as the [declared source ledger](CONTRACT.md#17-declared-source-ledger-v1-bucket-f-2026-11-24)
+with a third kind, the manufacturer datasheet; the powerbank run's own entries
+are [not yet written](HISTORY.md#bucket-f-the-declared-source-ledger--2026-11-24)). A
 generic fold-and-sort shelf table and automatic model-number matching were
 rejected against counterexamples from the same run — see
 [deferred and rejected work](#deferred-and-rejected-work).

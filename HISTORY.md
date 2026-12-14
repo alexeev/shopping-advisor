@@ -715,6 +715,46 @@ Three findings worth carrying forward:
   kind of fact that changes what "what does Amazon show for this query" means,
   and it was previously unrecordable.
 
+### Bucket F: the declared source ledger — 2026-11-24
+
+**Observation.** A bounded review of a car USB charger for continuous duty
+(unsupported category; plan `tesla-usb-car-charger-amazon-de`, three runs, 69
+responses) had hard constraints no listing answers: of 60 fetched records none
+states an operating temperature, and the only approval statement is on a
+built-in socket. The answer came from manufacturer datasheets, and the listing
+↔ datasheet mapping was a hand-written table — the state bucket F of the
+[powerbank postmortem](#postmortem-of-the-iphone-15-qi2-powerbank-review--2026-09-19)
+was planned to end. The buyer asked for it with a third kind: the
+manufacturer datasheet.
+
+**Change.** `shopping_advisor/study/sources.py` and `study sources-check`:
+[declared source ledger v1](CONTRACT.md#17-declared-source-ledger-v1-bucket-f-2026-11-24),
+kinds `manufacturer_datasheet`, `certificate`, `safety_notice`. A separate
+contract beside the T3 evidence ledger, because that one binds claims to a
+study's cards and a bounded review has no study; a new source class there
+would also have been a change to a ledger every committed bundle digests.
+Guard rails as planned: no match is inferred, the record's string and the
+source's string are shown side by side with whether they are the same string,
+and no row renders safe, compliant or suitable.
+
+**Measured effect.** The car-charger review's table became a ledger of 4
+listings × 2 kinds: 3 datasheet mappings `checked` (`67302300`, `64277`,
+`1000-0030`, each found in the record field named), 5 `not_looked_up` — one
+datasheet and all four certificate lookups, which the hand-written table had
+left as prose. All three sources are `unavailable` snapshots: the pages were
+read through delegated fetches and their text was not kept, so their quotes
+are unchecked, and the output says so. 21 tests in a new module
+(`tests/test_sources.py`), including the `PB763` / `PB763 v2` counterexample
+and a neighbouring model that must stay `not_looked_up`. The gate's floors
+moved for the new contract `source_ledger` (declared by hand) and the new
+test module (977 → 998 tests), re-recorded with this change.
+
+**Not done.** The closing measure bucket F named — the powerbank run's 18 WPC
+records and 5 recall checks as ledger entries, with PB570's yellow derived
+from `not_looked_up` — is not written; that run's sources would have to be
+re-read to retain their text. The ledger is not in any bundle (bucket G), and
+a retained snapshot is embedded text the operator pasted, not a fetched page.
+
 ### The crawler's delivery location — 2026-10-18
 
 Found while making the delivery promise an extracted field
@@ -1381,6 +1421,48 @@ marketplace crawl. No new acquisition or snapshot regeneration was needed.
 ---
 
 ## R11 — Category synthesis as a default step
+
+**2026-12-11 — Second category written through R15 (mobile split air
+conditioner).** A buyer who is also the maintainer asked for a mobile split
+unit for a 38 m² living room and said in the same message that a new category
+would be needed; that sentence is the engineering authorisation the study's
+ledger records. `mobile_split_ac` was written in a trial worktree, captured,
+and checked inside the kernel boundary against the 32 records of the study's
+two class queries; the 24 records its named-model probes added were run once
+as a check, which failed on two parts sold as "kompatibel mit Midea
+PortaSplit" and bought one more positional rule, so all 56 are development
+records now. Measured on the 56 committed cases: 7 mobile split units (6 on the
+title, 1 on its description as `unverified`) and 49 declined listings, each
+with its reason — 11 fixed split systems, 10 monoblocks, 18 accessories and 10
+coolers, fans, heaters and suitcases. Six vendor statements; price the one
+ranked axis. What the category deliberately does not do is the R11 reading:
+the buyer's decisive requirement is a cooling capacity inside a window, and a
+listing's capacity is a vendor's nominal figure with no second source on the
+page, so the axis is `unverified`, has no direction and resolves as no bound.
+The study that used the category was therefore bounded, and the purchase
+advice came from a hand review against manufacturer documents, not from a
+control. Also measured: the noise row is the outdoor sound power on one
+listing and an indoor sound pressure on another, which is why noise is shown
+and never ranked. Not established: classifier accuracy beyond these 56
+titles; anything about the Midea PortaSplit or the Argo Ulisse, neither of
+which was on the shelf in December; a trusted capacity. The adaptation
+record carries the attempts and seconds; the lifecycle is `experiment`,
+retained.
+
+*The same day, method version 2, as maintenance outside the procedure.* The
+buyer asked whether the seven units were the whole market, and the study's
+third collection (51 records, 33 new) was the first data the classifier had
+not been written against. It was wrong on one of the 33: a camper unit, the
+MEDION P502, titled "Smarte Split Klimaanlage (für Wohnwagen Wohnmobil …
+Mobilheim", was declined as a fixed system with `trusted` — the title has no
+mobility word and the text never puts "mobil" beside "Split". The maintainer
+asked for the fix in the conversation, so it went through the maintenance
+gate, not through a second adaptation: Amazon's attribute row "Formfaktor:
+Tragbar" now accepts a split-titled listing as `unverified`. Measured over
+the 89 records of the three collections: one verdict changed, that one; none
+of the 21 fixed split systems carries the value. The record joined the case
+set (57). The other 32 new records did not, and the 33 are no validation
+either: the one error among them was repaired by a rule written for it.
 
 **2026-09-18 — First category written through R15 (smartwatch).** Recorded in
 full under [R15](#r15--controlled-task-driven-capability-adaptation); what
